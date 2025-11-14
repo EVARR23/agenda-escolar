@@ -12,8 +12,7 @@ import os
 import locale
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.styles import ParagraphStyle
-from .models import Sala, Cuidador, Responsavel, Crianca, Registro_Diario
-
+from .models import Sala, Cuidador, Responsavel, Crianca, Registro_Diario, Professor
 
 # --- Define locale para datas em português ---
 try:
@@ -220,6 +219,14 @@ class Registro_DiarioAdmin(admin.ModelAdmin):
                 self.get_queryset = lambda request: self.model.objects.all()
             
         return super().changelist_view(request, extra_context=extra_context)
+    actions = [exportar_modelo_pdf]
+
+    ## Novos
+
+@admin.register(Professor)
+class ProfessorAdmin(admin.ModelAdmin):
+    list_display = ('nome','telefone','componente_curricular')
+    list_filter = ('nome',)
     actions = [exportar_modelo_pdf]
     
     

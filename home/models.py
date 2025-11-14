@@ -137,4 +137,31 @@ class Registro_Diario(models.Model):
         return f"Registro de {self.crianca.nome} em {self.data}"
 
 
+## Novos Modesl
+
+class Professor(models.Model):
+    nome = models.CharField(max_length=200)
+    telefone = models.CharField(max_length=15, verbose_name="Telefone")
+    componente_curricular = models.TextField(max_length=500,verbose_name = "Componente Curricular")
+
+
+    class Meta:
+        verbose_name = "Professor"
+        verbose_name_plural = "Professores"
+
+    def __str__(self):
+        return self.nome
+
+
+class Componente_Curricular(models.Model):
+    nome = models.CharField(max_length=200)
+
+    class Meta:
+        verbose_name = "Componente_Curricular"
+        verbose_name_plural = "Componente_Curricular"
+
+    def __str__(self):
+        return self.nome
+
+
 
